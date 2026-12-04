@@ -14,7 +14,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       transition={{ duration: 0.25, ease: 'easeOut' }}
     >
       <main>{children}</main>
-      <Newsletter />
+      {/* <Newsletter /> */}
       <Footer />
     </motion.div>
   );

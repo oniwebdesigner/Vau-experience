@@ -34,7 +34,7 @@ function Row({ tour, busy, onToggle, onDelete }: {
         </p>
         <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.12em]">
           {!input.published && <span className="rounded-full bg-ink/10 px-2.5 py-1 text-ink-soft">E fshehur</span>}
-          {input.featured && <span className="rounded-full bg-gold-pale px-2.5 py-1 text-gold-deep">Në ballinë</span>}
+          {input.featured && <span className="rounded-full bg-gold-pale px-2.5 py-1 text-gold-deep">Në faqen kryesore</span>}
           <span className="rounded-full bg-sand px-2.5 py-1 text-ink-soft">{tour.images.length} foto</span>
         </div>
       </div>
