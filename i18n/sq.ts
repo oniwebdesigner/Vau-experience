@@ -77,6 +77,11 @@ export const sq = {
     title: 'Tre mënyra për ta *njohur* Shqipërinë.',
     all: 'Të gjitha touret',
   },
+  featuredDivjake: {
+    label: 'Touret në Divjakë',
+    title: 'Tre mënyra për ta *njohur* Divjakën.',
+    all: 'Të gjitha touret',
+  },
   categoriesSection: {
     label: 'Kategoritë',
     title: 'Shumë mënyra për ta *jetuar* Shqipërinë.',

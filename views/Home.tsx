@@ -17,6 +17,7 @@ export function Home() {
   return (
     <>
       <HomeHero />
+      <FeaturedTours variant="divjake" />
       <HomeIntro />
       <QuoteBand />
       <FeaturedTours />

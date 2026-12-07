@@ -46,6 +46,7 @@ function toColumns(input: TourInput) {
     isPremium: input.isPremium,
     category: input.category,
     featured: input.featured,
+    featuredDivjake: input.featuredDivjake,
     published: input.published,
     sortOrder: input.sortOrder,
     price: input.price,
@@ -89,6 +90,7 @@ function rowToTour(row: TourRow): Tour {
     gallery: gallery.length > 0 ? gallery : [image],
     highlights: fillLList(parseLList(row.highlights)),
     featured: row.featured,
+    featuredDivjake: row.featuredDivjake,
   };
 }
 
@@ -148,6 +150,7 @@ function rowToAdmin(row: TourRow): AdminTour {
       isPremium: row.isPremium,
       category: row.category,
       featured: row.featured,
+      featuredDivjake: row.featuredDivjake,
       published: row.published,
       sortOrder: row.sortOrder,
       price: row.price,
@@ -277,6 +280,7 @@ export async function importSampleTours(): Promise<number> {
         isPremium: false,
         category: t.category,
         featured: Boolean(t.featured),
+        featuredDivjake: Boolean(t.featuredDivjake),
         published: true,
         sortOrder: i,
         price: t.price,
@@ -301,6 +305,7 @@ export async function importSampleTours(): Promise<number> {
         isPremium: true,
         category: '',
         featured: false,
+        featuredDivjake: false,
         published: true,
         sortOrder: i,
         price: t.price,

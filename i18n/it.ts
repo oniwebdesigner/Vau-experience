@@ -79,6 +79,11 @@ export const it: Dictionary = {
     title: 'Tre modi per *conoscere* l’Albania.',
     all: 'Tutti i tour',
   },
+  featuredDivjake: {
+    label: 'Tour a Divjakë',
+    title: 'Tre modi per *conoscere* Divjakë.',
+    all: 'Tutti i tour',
+  },
   categoriesSection: {
     label: 'Categorie',
     title: 'Tanti modi per *vivere* l’Albania.',

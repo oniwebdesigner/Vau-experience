@@ -27,6 +27,8 @@ export interface Tour {
   gallery: string[];
   highlights: Localized<string[]>;
   featured?: boolean;
+  /** Shown in the "ways to know Divjakë" home section. */
+  featuredDivjake?: boolean;
 }
 
 export interface PremiumTour {

@@ -12,13 +12,16 @@ import { useTranslation } from '../../contexts/LanguageContext';
 import { useTours } from '../../contexts/ToursContext';
 import type { Tour } from '../../types/tour';
 
-export function FeaturedTours() {
+export function FeaturedTours({ variant = 'albania' }: { variant?: 'albania' | 'divjake' }) {
   const [openTour, setOpenTour] = useState<Tour | null>(null);
   const { t } = useTranslation();
   const { tours } = useTours();
-  // Tours marked "featured" in the admin; if none are marked, the first three tours are shown.
-  const marked = tours.filter((tour) => tour.featured);
-  const featured = (marked.length > 0 ? marked : tours).slice(0, 3);
+  const copy = variant === 'divjake' ? t.featuredDivjake : t.featured;
+  // Albania section: tours marked "featured" in the admin; if none are marked, the first three are shown.
+  // Divjakë section: only tours marked for it; hidden when none are marked.
+  const marked = tours.filter((tour) => (variant === 'divjake' ? tour.featuredDivjake : tour.featured));
+  const pool = variant === 'divjake' ? marked : marked.length > 0 ? marked : tours;
+  const featured = pool.slice(0, 3);
   const [first, ...rest] = featured;
 
   if (featured.length === 0) return null;
@@ -28,9 +31,9 @@ export function FeaturedTours() {
       <div className="mx-auto max-w-site px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-7">
-            <SectionLabel>{t.featured.label}</SectionLabel>
+            <SectionLabel>{copy.label}</SectionLabel>
             <h2 className="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
-              <RichText text={t.featured.title} emClassName="text-lagoon" />
+              <RichText text={copy.title} emClassName="text-lagoon" />
             </h2>
           </Reveal>
           <Reveal delay={0.06} className="md:col-span-4 md:col-start-9 md:text-right">
@@ -38,7 +41,7 @@ export function FeaturedTours() {
               to="/touret"
               className="group inline-flex items-center gap-2 border-b border-ink/25 pb-1 text-[14px] font-medium transition-colors duration-200 hover:border-clay hover:text-clay"
             >
-              {t.featured.all}
+              {copy.all}
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </Reveal>

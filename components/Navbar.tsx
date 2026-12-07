@@ -40,9 +40,15 @@ export function Navbar() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ease-out ${shell}`}>
-        <div className="mx-auto flex h-20 max-w-site items-center justify-between gap-4 px-5 md:px-10">
-          <Wordmark />
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ease-out ${shell}`}>
+  <div className="mx-auto flex h-20 max-w-site items-center justify-between gap-4 px-5 md:px-10">
+    <a href="/" aria-label="VAU Experience - Home" className="flex items-center shrink-0">
+      <img
+        src="/vaulogo.png"
+        alt="VAU Experience"
+        className="h-18 w-auto object-contain"
+      />
+    </a>
 
           <nav aria-label={t.nav.mainAria} className="hidden lg:block">
             <ul className="flex items-center gap-8 xl:gap-9">

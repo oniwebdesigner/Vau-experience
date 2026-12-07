@@ -22,6 +22,7 @@ interface FormState {
   isPremium: boolean;
   category: string;
   featured: boolean;
+  featuredDivjake: boolean;
   published: boolean;
   sortOrder: string;
   price: string;
@@ -48,6 +49,7 @@ function initialState(input?: TourInput): FormState {
       isPremium: false,
       category: categories[0].name,
       featured: false,
+      featuredDivjake: false,
       published: true,
       sortOrder: '0',
       price: '',
@@ -67,6 +69,7 @@ function initialState(input?: TourInput): FormState {
     isPremium: input.isPremium,
     category: input.category || categories[0].name,
     featured: input.featured,
+    featuredDivjake: input.featuredDivjake,
     published: input.published,
     sortOrder: String(input.sortOrder),
     price: String(input.price),
@@ -197,6 +200,7 @@ export function TourForm({ tour }: { tour?: AdminTour }) {
       isPremium: f.isPremium,
       category: f.category,
       featured: f.featured,
+      featuredDivjake: f.featuredDivjake,
       published: f.published,
       sortOrder: Number(f.sortOrder) || 0,
       price: Number(f.price),
@@ -353,7 +357,18 @@ export function TourForm({ tour }: { tour?: AdminTour }) {
                 onChange={(e) => set('featured', e.target.checked)}
                 className="h-4 w-4 accent-lagoon"
               />
-              Shfaqe te Kreu (toure të zgjedhura)
+              Shfaqe te Kreu: Shqipëria (toure të zgjedhura)
+            </label>
+          )}
+          {!premium && (
+            <label className="inline-flex items-center gap-2.5 text-[15px]">
+              <input
+                type="checkbox"
+                checked={f.featuredDivjake}
+                onChange={(e) => set('featuredDivjake', e.target.checked)}
+                className="h-4 w-4 accent-lagoon"
+              />
+              Shfaqe te Kreu: Divjakë (3 mënyra për ta njohur Divjakën)
             </label>
           )}
         </div>

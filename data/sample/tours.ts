@@ -6,6 +6,7 @@ export const tours: Tour[] = [
   {
     id: 'pelikanet-e-agimit',
     category: 'Birdwatching',
+    featuredDivjake: true,
     title: { sq: 'Pelikanët e agimit', en: 'Pelicans at Dawn', it: 'Pellicani all’alba' },
     summary: {
       sq: 'Dalim me varkë para lindjes së diellit për të parë koloninë e pelikanit kaçurrel nga një distancë e respektueshme.',
@@ -33,6 +34,7 @@ export const tours: Tour[] = [
   {
     id: 'flamingot-ne-perendim',
     category: 'Birdwatching',
+    featuredDivjake: true,
     title: { sq: 'Flamingot në perëndim', en: 'Flamingos at Sunset', it: 'Fenicotteri al tramonto' },
     summary: {
       sq: 'Një shëtitje e qetë në cekëtinat e Godullës, kur flamingot ushqehen në dritën e fundit të ditës.',
@@ -59,6 +61,7 @@ export const tours: Tour[] = [
   {
     id: 'pisha-rere-bicikleta',
     category: 'Bike',
+    featuredDivjake: true,
     title: { sq: 'Pisha, rërë dhe biçikletë', en: 'Pines, Sand & Bicycles', it: 'Pini, sabbia e bicicletta' },
     summary: {
       sq: 'Rrugë të buta nëpër pyllin e pishave buzë detit, me ndalesa në lagunë dhe një not në Adriatik.',

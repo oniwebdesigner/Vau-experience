@@ -2,13 +2,13 @@ import type { Localized } from '../i18n/types';
 
 /** Booking requests and contact links are sent here — edit once, used everywhere. */
 export const WHATSAPP_NUMBER = '355694127780';
-export const CONTACT_EMAIL = 'info@vauexperience.al';
+export const CONTACT_EMAIL = 'parjonterpollari10@gmail.com';
 
 /**
  * PLACEHOLDER — replace with the real Gmail inbox that should receive newsletter sign-ups.
  * There is no backend yet: subscribing opens a mailto: to this address.
  */
-export const NEWSLETTER_EMAIL = 'info.vauexperience@gmail.com';
+export const NEWSLETTER_EMAIL = 'parjonterpollari10@gmail.com';
 export const NEWSLETTER_SUBJECT = 'Newsletter – Abonim';
 
 /** Brand name and slogan stay identical in every language. */

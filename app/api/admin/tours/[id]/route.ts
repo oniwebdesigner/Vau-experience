@@ -34,15 +34,19 @@ export async function PATCH(request: Request, { params }: Ctx) {
   const id = parseId((await params).id);
   if (!id) return jsonError('Touri nuk u gjet.', 404);
 
-  const body = (await request.json().catch(() => null)) as { published?: unknown; featured?: unknown } | null;
-  const data: { published?: boolean; featured?: boolean } = {};
+  const body = (await request.json().catch(() => null)) as { published?: unknown; featured?: unknown; featuredDivjake?: unknown } | null;
+  const data: { published?: boolean; featured?: boolean; featuredDivjake?: boolean } = {};
   if (typeof body?.published === 'boolean') data.published = body.published;
   if (typeof body?.featured === 'boolean') data.featured = body.featured;
+  if (typeof body?.featuredDivjake === 'boolean') data.featuredDivjake = body.featuredDivjake;
   if (Object.keys(data).length === 0) return jsonError('Asgjë për t’u ndryshuar.', 400);
 
   const tour = await prisma.tour.findUnique({ where: { id }, select: { isPremium: true } });
   if (!tour) return jsonError('Touri nuk u gjet.', 404);
-  if (tour.isPremium) delete data.featured;
+  if (tour.isPremium) {
+    delete data.featured;
+    delete data.featuredDivjake;
+  }
 
   await prisma.tour.update({ where: { id }, data });
   return NextResponse.json({ ok: true });

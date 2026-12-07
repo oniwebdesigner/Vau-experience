@@ -20,6 +20,8 @@ model Tour {
   isPremium      Boolean     @default(false)
   category       String      @default("") @db.VarChar(40)
   featured       Boolean     @default(false)
+  /// Shown in the "three ways to know Divjakë" section on the home page.
+  featuredDivjake Boolean    @default(false)
   published      Boolean     @default(true)
   sortOrder      Int         @default(0)
   /// Normal tour: price per person (ALL). Premium: package price (ALL).

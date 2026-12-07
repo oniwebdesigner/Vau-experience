@@ -36,6 +36,7 @@ export interface TourInput {
   isPremium: boolean;
   category: string;
   featured: boolean;
+  featuredDivjake: boolean;
   published: boolean;
   sortOrder: number;
   price: number;
@@ -94,6 +95,7 @@ export function validateTourInput(raw: unknown): ValidationResult {
     isPremium,
     category: isPremium ? '' : str(r.category, 40),
     featured: !isPremium && r.featured === true,
+    featuredDivjake: !isPremium && r.featuredDivjake === true,
     published: r.published !== false,
     sortOrder: Math.max(-9999, Math.min(9999, whole(r.sortOrder) || 0)),
     price: whole(r.price),
